@@ -1,0 +1,268 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Few Diary</title>
+  <style>
+    /*body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+      color: white;
+      text-align: center;
+    }*/
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+
+  background: linear-gradient(to bottom right, #fc9483, #f2b8c6);
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,105,135,0.15), transparent 80%);
+  animation: floatGlow 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes floatGlow {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(5%, 5%); }
+  100% { transform: translate(0,0); }
+}
+
+h1 { margin-top: 30px; }
+
+.timeline {
+  max-width: 600px;
+  margin: 40px auto;
+}
+
+.memory {
+  margin: 30px 0;
+  padding: 15px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 15px;
+}
+
+.fade {
+opacity: 0;
+transition: opacity 0.5s ease;
+}
+
+/* FADE IMAGE */
+.fade-img {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease;
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.fade-img.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ENVELOPE */
+.envelope-container {
+  margin-top: 50px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.envelope {
+  width: 200px;
+  height: 120px;
+  background: #ff6b81;
+  margin: auto;
+  position: relative;
+  border-radius: 10px;
+}
+
+.flap {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 100px solid transparent;
+  border-right: 100px solid transparent;
+  border-top: 60px solid #ff4757;
+  top: 0;
+  left: 0;
+  transform-origin: top;
+  transition: transform 1s ease-in-out;
+}
+
+.letter {
+  display: none;
+  background: white;
+  color: black;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 400px;
+  border-radius: 10px;
+}
+
+  </style>
+</head>
+<body>  
+
+<div id="intro" onclick="nextIntro()" style="
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle at top, #9e4244, #fe7d6a);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  cursor:pointer;
+">
+
+  <h2 id="introText">Hey baby, I made something for you...</h2>
+  <p>(click anywhere I guess?)</p>
+
+<audio id="bgmusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+<h1>Another Year of Hate and Love 💕</h1>  <div class="timeline"><div class="memory">
+  <h3>Concert?</h3>
+  <p>I know this pic is from a year ago, and I’m not planning to include other pictures to save space, of course. This moment is still the best for me since it was our first time watching a band that felt like a real concert. But I kind of realized it was pointless, because I was just looking at you the whole time. :p</p>
+  <img src="photo1.jpg" class="fade-img" onclick="reveal(this)">
+</div>
+
+<div class="memory">
+  <h3>No More</h3>
+  <p>Finally, the moment school ended and we received so many awards, probably the happiest time of my life back then. I remember thinking, “No more LAS, finally.” But it was also the saddest moment, because it marked the start of a new chapter in our lives, the one where our paths split, and I still get sad just thinking about it. I wish we could’ve stayed classmates in college, but oh well… no money, tsk!</p>
+  <img src="photo2.jpg" class="fade-img" onclick="reveal(this)">
+</div>
+
+<div class="memory">
+  <h3>Stomach Ache</h3>
+  <p>Nothing special here, just you being pretty as always (and hot), while I looked like ass. Nothing much to remember either… except the stomach ache</p>
+  <img src="photo3.jpg" class="fade-img" onclick="reveal(this)">
+</div>
+
+<div class="memory">
+  <h3>Out of Town</h3>
+  <p>The most awkward photo ever taken I guess, but at least we took it in the city. It kind of marks my era of poverty.</p>
+  <img src="photo4.jpg" class="fade-img" onclick="reveal(this)">
+</div>
+
+<div class="memory">
+  <h3>Relapse or Refresh?</h3>
+  <p>A quick refresh and recharge after a few months of in college, I probably need this kind of moment in the future. Blooming and prettier than ever before, I think your face is evolving daily?</p>
+  <img src="photo5.jpg" class="fade-img" onclick="reveal(this)">
+</div>
+
+<div class="memory">
+  <h3>Band Part 2</h3>
+  <p>I was laughing silently here because I brought my friend, and the three of us were a bit awkward at first. But in the end, it turned out pretty fine. I’m so handsome here by the way.</p>
+  <img src="photo6.jpg" class="fade-img" onclick="reveal(this)">
+</div>
+
+<div class="memory">
+  <h3>Monday</h3>
+  <p>A sweet reunion after a month. The time I gave you my anniversary gift. I hope you liked it. I was kind of expecting something too, though :((. Yay, our latest photo!</p>
+  <img src="photo7.jpg" class="fade-img" onclick="reveal(this)">
+</div>
+
+<div class="memory">
+ //<h3>Monday</h3>
+  <p>Looking back, we really had our own little world in those moments and it’s funny how something so simple turned into memories I still think about now. Part of me wishes we could go back, even just for a day, and relive it all. But I guess that’s what makes it special, it already happened, and we survived it together. Still… not gonna lie, we were kinda iconic. 
+
+Maybe in the future, we’ll both get busy with our own lives, but I hope we never lose what we have. Even if things change, I still want us to keep making memories and growing together. We might not always have perfect days, but I hope we always find our way back to each other. I’m excited for everything we still have ahead of us. And I hope it’s always us, no matter what. You're as beautiful as this picture, is that you Lisaa??</p>
+  <img src="Monalisa.jpg" class="fade-img" onclick="reveal(this)">
+</div>
+
+
+  </div>  <!-- ENVELOPE -->  <div class="envelope-container" onclick="openLetter()">
+    <div class="envelope">
+      <div class="flap" id="flap"></div>
+    </div>
+    <p>Tap to open 💌</p>
+  </div>  <div class="letter" id="letter">
+    <h3>Little Kitten ❤️</h3>
+    <p>
+      Happy 3rd Anniversary baby💖<br>
+      Thank you for being part of my life.<br>
+      I love you more than words can explain. May you find this annoying and sweet hehe Mwaaaa!
+    </p>
+  <img src="cat.gif" style="width:200px; margin-top:15px; border-radius:10px;">
+  </div>  <script>
+
+let musicStarted = false;
+
+function startMusic() {
+  if (!musicStarted) {
+    const music = document.getElementById("bgmusic");
+
+    music.volume = 0.5; // adjust volume
+    music.play().catch(() => {
+      // prevents browser crash if blocked
+      console.log("Autoplay blocked until interaction");
+    });
+
+    musicStarted = true;
+  }
+}
+
+let introStep = 0;
+
+function nextIntro() {
+  startMusic();
+  const text = document.getElementById("introText");
+
+  const messages = [
+    "Hehe... ",
+    "Are you ready...? ",
+    "I don't think you're ready hehe",
+    "No...Try again ",
+    "Still not convinced 😏",
+    "Okay... almost ",
+    "We're entering now. I hope you'll love this 💖"
+  ];
+
+  // fade out
+  text.classList.add("fade");
+
+  setTimeout(() => {
+    if (introStep < messages.length - 1) {
+      introStep++;
+      text.innerText = messages[introStep];
+    } else {
+      document.getElementById("intro").style.display = "none";
+      return;
+    }
+
+    // fade in
+    text.classList.remove("fade");
+  }, 250);
+}    
+    function reveal(img) {
+      img.classList.add("show");
+    }
+
+    function openLetter() {
+      document.getElementById("flap").style.transform = "rotateX(180deg)";
+      document.getElementById("letter").style.display = "block";
+    }
+  </script></body>
+</html>
